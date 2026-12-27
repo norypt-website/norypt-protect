@@ -1,1 +1,1 @@
-Lock or erase your own Android device on demand. Local-only. No network.
+Lock or erase your own Android device on demand, fully offline

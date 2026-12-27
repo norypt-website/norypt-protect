@@ -57,7 +57,7 @@ Newer versions (1.4 and later: the sensitive space, duress PIN, SIM-swap trigger
 
 ## Intended use and restrictions
 
-Norypt Protect is published for lawful use on devices the operator owns or is authorised to administer. By using or redistributing this software you accept the conditions below. They are conditions of use, not merely guidance.
+Norypt Protect is published for lawful use on devices the operator owns or is authorised to administer. This section explains what the app is made for and what we ask of you. It adds no conditions to the licence: your rights to use, study, change and share the software are those of the GPL-3.0-or-later.
 
 **This software is intended for:**
 
@@ -65,7 +65,7 @@ Norypt Protect is published for lawful use on devices the operator owns or is au
 - Administering devices you have been given written authority to administer, such as a corporate fleet under an acceptable-use policy that the device's user has accepted.
 - Security research, teaching, and independent audit of the techniques it uses.
 
-**This software must not be used to:**
+**We ask you not to use it to:**
 
 - Install, configure, or trigger the application on a device belonging to another person without that person's knowledge and consent. This includes partners, family members, employees, and children. See [Not a monitoring tool](#not-a-monitoring-tool).
 - Destroy data in order to obstruct a lawful investigation, defeat a preservation order, or interfere with any other legal process. Destroying evidence is a criminal offence in most jurisdictions and is solely the acting party's responsibility.
@@ -556,7 +556,7 @@ Participation is governed by the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License
 
-GPL-3.0-or-later. See [LICENSE](LICENSE). Free software, with no paid tier, subscription, or in-app purchase.
+GPL-3.0-or-later. See [LICENSE](LICENSE). This edition is free software, with no subscription or in-app purchase. Norypt Protect Pro is a separate paid edition under its own licence.
 
 This program is distributed in the hope that it will be useful, but **without any warranty**; without even the implied warranty of merchantability or fitness for a particular purpose.
 

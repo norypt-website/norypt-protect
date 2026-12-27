@@ -1,74 +1,52 @@
-Norypt Protect is a local-only Android security application that lets the owner of a device lock or erase it on demand. It never connects to the internet — the INTERNET permission is not declared, so Android will not grant the app a socket.
+Norypt Protect lets the owner of a phone lock or erase it on demand. It works fully on the device: no internet permission, no server, no account, no telemetry.
 
-It is intended for people responsible for sensitive data on a phone they own, and for organisations administering handsets they are authorised to manage.
+<b>Important</b>
+<ul>
+<li>This app can perform a factory reset that cannot be undone. Back up your phone first.</li>
+<li>Dry-run mode is ON by default. Triggers only simulate a wipe until you turn it off.</li>
+<li>The App PIN cannot be recovered.</li>
+<li>It is made for devices you own or are authorised to administer.</li>
+</ul>
 
-== Important ==
+<b>Actions</b>
+<ul>
+<li>Instant screen lock from the app, a launcher shortcut or a Quick Settings tile</li>
+<li>Factory reset, with optional SD card and eSIM erase</li>
+<li>USB data lockdown: charging only</li>
+</ul>
 
-* This app performs an irreversible factory reset. Set it up on a device you have backed up.
-* Dry-run mode is ON by default. Triggers only simulate a wipe until you deliberately turn dry-run off.
-* Your App PIN cannot be recovered. There is no reset and no backdoor — a recovery path would also be an attacker's path.
-* Use it only on a device you own or are authorised to administer. Installing it on someone else's device without their knowledge and consent is prohibited.
+<b>Triggers, each one off until you arm it</b>
+<ul>
+<li>Power button pressed five times</li>
+<li>Too many failed unlock attempts, or a lower duress limit</li>
+<li>Phone not unlocked within a set number of hours</li>
+<li>Low battery, with a countdown you can cancel</li>
+<li>USB data connected while locked</li>
+<li>Forced restart, with a 30-second countdown</li>
+<li>Secret SMS code</li>
+<li>Opening a decoy app you chose</li>
+<li>A panic app that you pair with your App PIN</li>
+</ul>
 
-== What it cannot do ==
+<b>Hardening</b>
+<ul>
+<li>Anti-snatch: locks the screen when the phone is yanked or dropped</li>
+<li>Spyware shield: only the accessibility services and keyboards you approve</li>
+<li>App audit and privacy checkup</li>
+<li>Safe boot, uninstall, app-install and power-menu restrictions</li>
+<li>Lockdown mode: a blank screen until the App PIN is entered</li>
+<li>Optional encrypted timeline of boots, unlocks, USB connections and SIM changes, kept on the phone and off by default</li>
+</ul>
 
-Norypt Protect cannot read your messages, record audio or video, capture the screen, or determine location. It has no network permission, so it cannot transmit anything anywhere. It is not a monitoring tool. The in-app Trust Report lets you verify every one of these claims on your own device.
+<b>Setup levels</b>
+Basic features need Device Admin. A real wipe on Android 14 and newer, and most triggers and hardening, need Device Owner, which is set once with an ADB command from a computer.
 
-== Owner-initiated actions ==
+<b>What it cannot do</b>
+<ul>
+<li>It cannot read messages, record audio or video, or find your location. It is not a monitoring tool.</li>
+<li>It does not protect against a rooted phone, an unlocked bootloader or hardware attacks.</li>
+</ul>
 
-* Instant screen lock — in-app, launcher shortcut, or Quick Settings tile
-* Factory reset with configurable scope: internal storage, optional SD card, optional eSIM profiles
-* USB data lockdown — charging only, no data transfer
+This is the free edition, GPL-3.0-or-later. Norypt also sells a separate paid edition with more features. This app does not need it.
 
-== Configurable triggers ==
-
-Each trigger is armed individually and is subject to the dry-run default.
-
-* Power button pressed five times
-* Dead-man switch — trigger if the device is not unlocked within a set number of hours, with a countdown you can cancel
-* Low-battery dead-man switch, with a 60-second countdown and cancel window
-* USB data connected while the device is locked
-* Duress threshold — trigger below the system wrong-PIN limit
-* Maximum failed unlock attempts
-* Secret SMS code
-* Decoy-app tripwire — trigger if an app you nominate is opened
-* External broadcast triggers, restricted to apps signed with the same key
-
-== Device hardening ==
-
-* Lock-screen enforcement via Device Admin or Device Owner
-* Work-profile-only wipe, leaving the personal profile intact
-* Safe-boot and power-menu restrictions while locked
-* Uninstall and factory-reset protection
-* Optional toggle for Android's five-press Emergency SOS gesture, which otherwise collides with the app's own power-button trigger. This does NOT affect emergency calling — the dialer and the lock-screen Emergency button are separate systems the app does not touch.
-* Optional launcher-icon hiding. The app always remains listed in Android Settings.
-* Lockdown mode — the device shows a blank screen and nothing else until the App PIN is entered (Device Owner)
-* Block app installation on the owner profile, including sideloading and ADB (Device Owner)
-* Anti-snatch — lock the screen the instant the phone is yanked or dropped
-
-== Tamper timeline ==
-
-An optional, local, encrypted record of boots, unlocks, failed unlocks, USB connections, SIM changes, biometric and screen-lock changes, USB debugging and clock changes, so you can tell whether the phone was handled while out of your hands. Off by default. It cannot see bootloader-, firmware- or hardware-level attacks; for those, use hardware attestation such as GrapheneOS Auditor.
-
-== Privacy ==
-
-* No INTERNET permission
-* No location, contacts, camera, or microphone permission
-* No accounts, no servers, no telemetry, no analytics, no crash reporting
-* The only record kept is the optional tamper timeline, which stays on the device and is cleared with your App PIN
-* All configuration stored in EncryptedSharedPreferences (AES-256)
-* Logs stripped from release builds
-* The app verifies its own signing certificate at launch and refuses to run if repackaged
-
-== Requirements ==
-
-* Android 13 or later (API 33 minimum)
-* Device Admin activation for basic features
-* Device Owner, via a one-time ADB command, for the full feature set
-
-== License ==
-
-GPL-3.0-or-later. Free software with no paid tier. Source code and full documentation, including the threat model and intended-use restrictions: https://github.com/norypt-website/norypt-protect
-
-== Contact ==
-
-norypt@proton.me
+Requires Android 13 or newer.
